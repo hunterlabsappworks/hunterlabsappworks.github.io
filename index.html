@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hunter Labs Appworks – niezależne aplikacje na Androida.">
+  <title>Hunter Labs Appworks</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0c1118;
+      --surface: #141d28;
+      --line: #334351;
+      --text: #f3f6f9;
+      --muted: #becbd6;
+      --accent: #9ce8df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    main { width: min(100% - 2rem, 48rem); margin: clamp(2rem, 8vw, 5rem) auto; }
+    h1, h2 { line-height: 1.15; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 7vw, 3.75rem); margin: 1rem 0; letter-spacing: -.035em; }
+    h2 { font-size: 1.25rem; margin: 0 0 .55rem; }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .intro, .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1.2rem;
+      padding: clamp(1.25rem, 5vw, 2.7rem);
+    }
+    .intro { background: radial-gradient(ellipse at top right, #203b40, var(--surface) 66%); }
+    .panel { margin-top: 1.2rem; }
+    .summary, .meta { color: var(--muted); }
+    .summary { max-width: 56ch; }
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 4rem;
+      aspect-ratio: 1;
+      color: var(--accent);
+      background: #101f27;
+      border: 1px solid #6ba59f;
+      border-radius: 1rem;
+      font-size: 1.45rem;
+      font-weight: 850;
+      letter-spacing: -.07em;
+    }
+    .action { display: inline-block; padding-block: .35rem; font-weight: 650; }
+    .policy section + section { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
+    .policy section p { max-width: 68ch; }
+    .back { display: inline-block; margin-bottom: 1.2rem; }
+    @media print {
+      body, .intro, .panel { background: white; color: black; }
+      a, .summary, .meta { color: black; }
+      main { width: 100%; margin: 0; }
+      .policy section { break-inside: avoid; }
+    }
+    .languages { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .languages a { padding: .3rem .8rem; border: 1px solid var(--line); border-radius: .55rem; }
+    .languages a[aria-current] { background: var(--accent); color: var(--background); text-decoration: none; }
+    [data-translation] + [data-translation]:not([hidden]) { margin-top: 2rem; }
+    [data-translation][hidden] + [data-translation] { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="languages" aria-label="Język / Language">
+      <a href="#pl" lang="pl" hreflang="pl" data-language="pl">Polski</a>
+      <a href="#en" lang="en" hreflang="en" data-language="en">English</a>
+    </nav>
+    <div id="pl" lang="pl" data-translation data-title="Hunter Labs Appworks">
+    <header class="intro">
+      <div class="logo" aria-hidden="true">HL</div>
+      <h1>Hunter Labs Appworks</h1>
+      <p class="summary">Tworzę proste aplikacje na Androida do codziennego użytku.</p>
+    </header>
+    <section class="panel" aria-labelledby="camera">
+      <h2 id="camera">Cichy Aparat</h2>
+      <p>Aplikacja do robienia zdjęć z przyciemnionym ekranem.</p>
+      <a class="action" href="cichy-aparat.html">Polityka prywatności Cichego Aparatu</a>
+    </section>
+    <section class="panel" aria-labelledby="contact">
+      <h2 id="contact">Kontakt</h2>
+      <a href="mailto:hunter.labs.appworks@gmail.com?subject=Hunter%20Labs%20Apworks%20-%20from%20Site">hunter.labs.appworks@gmail.com</a>
+    </section>
+    </div>
+    <div id="en" lang="en" data-translation data-title="Hunter Labs Appworks">
+    <header class="intro">
+      <div class="logo" aria-hidden="true">HL</div>
+      <h1>Hunter Labs Appworks</h1>
+      <p class="summary">I build simple Android apps for everyday use.</p>
+    </header>
+    <section class="panel" aria-labelledby="camera-en">
+      <h2 id="camera-en" lang="pl">Cichy Aparat</h2>
+      <p>A camera app for taking photos with a dimmed screen.</p>
+      <a class="action" href="cichy-aparat.html#en">Cichy Aparat Privacy Policy</a>
+    </section>
+    <section class="panel" aria-labelledby="contact-en">
+      <h2 id="contact-en">Contact</h2>
+      <a href="mailto:hunter.labs.appworks@gmail.com?subject=Hunter%20Labs%20Apworks%20-%20from%20Site">hunter.labs.appworks@gmail.com</a>
+    </section>
+    </div>
+  </main>
+  <script>
+    const translations = document.querySelectorAll("[data-translation]");
+    const languageLinks = document.querySelectorAll("[data-language]");
+
+    function selectLanguage() {
+      const language = location.hash === "#en" ? "en" : "pl";
+      document.documentElement.lang = language;
+      for (const translation of translations) {
+        translation.hidden = translation.lang !== language;
+        if (!translation.hidden) document.title = translation.dataset.title;
+      }
+      for (const link of languageLinks) {
+        if (link.dataset.language === language) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    }
+
+    selectLanguage();
+    window.addEventListener("hashchange", selectLanguage);
+  </script>
+</body>
+</html>
