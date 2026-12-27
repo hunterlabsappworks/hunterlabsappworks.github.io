@@ -68,6 +68,7 @@
     .languages a[aria-current] { background: var(--accent); color: var(--background); text-decoration: none; }
     [data-translation] + [data-translation]:not([hidden]) { margin-top: 2rem; }
     [data-translation][hidden] + [data-translation] { margin-top: 0; }
+    .app-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; }
   </style>
 </head>
 <body>
@@ -85,7 +86,10 @@
     <section class="panel" aria-labelledby="camera">
       <h2 id="camera">Cichy Aparat</h2>
       <p>Aplikacja do robienia zdjęć z przyciemnionym ekranem.</p>
-      <a class="action" href="cichy-aparat.html">Polityka prywatności Cichego Aparatu</a>
+      <div class="app-actions">
+        <a class="action" href="cichy-aparat-instrukcja.html">Instrukcja Cichego Aparatu</a>
+        <a class="action" href="cichy-aparat.html">Polityka prywatności Cichego Aparatu</a>
+      </div>
     </section>
     <section class="panel" aria-labelledby="contact">
       <h2 id="contact">Kontakt</h2>
@@ -101,7 +105,10 @@
     <section class="panel" aria-labelledby="camera-en">
       <h2 id="camera-en" lang="pl">Cichy Aparat</h2>
       <p>A camera app for taking photos with a dimmed screen.</p>
-      <a class="action" href="cichy-aparat.html#en">Cichy Aparat Privacy Policy</a>
+      <div class="app-actions">
+        <a class="action" href="cichy-aparat-instrukcja.html#en">Cichy Aparat user guide</a>
+        <a class="action" href="cichy-aparat.html#en">Cichy Aparat Privacy Policy</a>
+      </div>
     </section>
     <section class="panel" aria-labelledby="contact-en">
       <h2 id="contact-en">Contact</h2>
